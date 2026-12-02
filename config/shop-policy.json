@@ -1,0 +1,26 @@
+{
+  "catalog": {
+    "excludedCategoryIds": [
+      "demo-excluded-category-1",
+      "demo-excluded-category-2",
+      "demo-excluded-category-3"
+    ],
+    "excludedProductIds": [
+      "demo-excluded-product-1",
+      "demo-excluded-product-2",
+      "demo-excluded-product-3",
+      "demo-excluded-product-4",
+      "demo-excluded-product-5",
+      "demo-excluded-product-6",
+      "demo-excluded-product-7",
+      "demo-excluded-product-8",
+      "demo-excluded-product-9"
+    ]
+  },
+  "delivery": {
+    "timeZone": "Europe/Zurich",
+    "cutoffLocalTime": "16:00",
+    "leadDaysBeforeCutoff": 1,
+    "leadDaysAtOrAfterCutoff": 2
+  }
+}

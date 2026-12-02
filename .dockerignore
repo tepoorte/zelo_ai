@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.check.json
+!src
+!src/**
+!tests
+!tests/**
+!public
+!public/**
+!config
+!config/shop-policy.json
+!scripts
+!scripts/**/*.ts
+!prompts
+!prompts/**

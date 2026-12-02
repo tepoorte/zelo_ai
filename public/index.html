@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>Assistant de courses · Zélo</title>
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#question">Aller au message</a>
+  <header class="masthead">
+    <div class="shell bar">
+      <div class="brand"><img src="/assets/logo-zelo.svg" width="79" height="35" alt="Zélo"><span>Assistant de courses</span></div>
+      <button type="button" id="account" class="account"><span class="person" aria-hidden="true"></span><span id="account-label">Connexion</span></button>
+    </div>
+  </header>
+  <main class="shell layout">
+    <section class="conversation" aria-label="Conversation avec Zélo">
+      <div id="welcome" class="welcome">
+        <div class="welcome-copy"><h1>De quoi as-tu envie de parler&nbsp;?</h1>
+          <p>Pose-moi ta question. Si tu veux faire tes courses, je peux aussi chercher des produits et préparer ton panier.</p>
+        </div>
+        <img src="/assets/welcome.jpg" alt="" class="welcome-photo" width="1600" height="1067">
+      </div>
+      <div id="ideas" class="ideas">
+        <h2>Par où commencer&nbsp;?</h2>
+        <div class="idea-list">
+          <button type="button" data-prompt="Quels légumes de saison proposes-tu dans le catalogue ?">Explorer le catalogue <span aria-hidden="true">↗</span></button>
+          <button type="button" data-prompt="Propose-moi un apéro végétarien pour quatre personnes sous 30 CHF.">Préparer un apéro <span aria-hidden="true">↗</span></button>
+          <button type="button" data-prompt="Quels créneaux de livraison sont disponibles pour mon panier ?">Choisir une livraison <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div id="chat-heading" hidden><h1>La conversation</h1></div>
+      <div id="history-controls" hidden>
+        <button type="button" id="previous-history" class="secondary" aria-controls="messages">Afficher les échanges précédents</button>
+        <span id="history-status" role="status"></span>
+      </div>
+      <div id="messages" role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions"></div>
+      <div class="composer-section">
+        <p id="service" role="status" hidden></p>
+        <div id="turn-status" class="turn-status" role="status"></div>
+        <div id="retry-panel" hidden><button type="button" class="secondary" id="retry">Récupérer la réponse</button></div>
+        <form id="composer">
+          <label for="question" class="visually-hidden">Ton message à Zélo</label>
+          <textarea rows="2" id="question" maxlength="5000" placeholder="Pose ta question à Zélo…"></textarea>
+          <button type="button" id="dictate" aria-label="Dicter un message" aria-pressed="false" aria-controls="question" title="Dicter un message">
+            <span class="mic-symbol" aria-hidden="true"></span>
+          </button>
+          <button type="submit" id="send" aria-label="Envoyer le message"><span aria-hidden="true">↑</span></button>
+        </form>
+        <div class="dictation-feedback">
+          <span id="dictation-status" role="status"></span>
+          <button type="button" id="dictation-cancel" class="secondary" hidden>Annuler la dictée</button>
+        </div>
+        <textarea id="dictation-overflow" rows="3" aria-label="Transcription à copier dans ton brouillon" readonly hidden></textarea>
+      </div>
+    </section>
+    <aside aria-label="Panier et livraison" class="sidebar">
+      <section class="basket">
+        <div class="panel-title"><h2>Mon panier</h2><button type="button" id="refresh-cart" class="round" aria-label="Actualiser le panier" title="Actualiser le panier" hidden>↻</button></div>
+        <p id="cart-state" class="muted" role="status">Connecte-toi pour retrouver tes articles et ta livraison.</p>
+        <div id="cart-values" hidden>
+          <ul id="cart-lines" aria-label="Articles du panier"></ul>
+          <div class="total"><span>Total du panier</span><strong id="cart-total"></strong></div>
+          <dl id="cart-detail"></dl>
+        </div>
+        <button type="button" class="secondary" id="cart-login">Me connecter <span aria-hidden="true">→</span></button>
+        <a class="shop-link" id="checkout" rel="noopener noreferrer" target="_blank" hidden>Ouvrir la commande <span aria-hidden="true">↗</span></a>
+      </section>
+    </aside>
+  </main>
+  <dialog id="product-photo-dialog" aria-labelledby="product-photo-title">
+    <div class="dialog-heading">
+      <h2 id="product-photo-title"></h2>
+      <button type="button" class="round" id="close-product-photo" aria-label="Fermer la photo" autofocus>×</button>
+    </div>
+    <img id="product-photo-large" alt="">
+  </dialog>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-heading"><h2 id="account-title">Mon compte Zélo</h2><button type="button" class="round" aria-label="Fermer" id="close-dialog">×</button></div>
+    <form id="login-form">
+      <p>Retrouve le panier de ta boutique et poursuis tes courses ici.</p>
+      <label for="email">Adresse e-mail</label><input type="email" autocomplete="username" id="email" required maxlength="320">
+      <label for="password">Mot de passe</label><input type="password" autocomplete="current-password" id="password" required maxlength="1024">
+      <button type="submit" class="primary" id="login-submit">Me connecter</button>
+    </form>
+    <div id="session-info" hidden><p id="email-display"></p><button type="button" id="logout" class="secondary">Me déconnecter</button></div>
+    <p role="status" id="auth-status"></p>
+  </dialog>
+  <noscript>Active JavaScript pour discuter avec Zélo et consulter ton panier.</noscript>
+</body>
+</html>

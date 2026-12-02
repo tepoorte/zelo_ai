@@ -1,0 +1,37 @@
+name: zelo-ai-enhanced
+services:
+  assistant:
+    image: ${ENHANCED_IMAGE:-zelo-ai-enhanced:local}
+    build:
+      context: .
+      target: runtime
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "3041"
+      SWISSDATA_BASE_URL: "${SWISSDATA_DOCKER_BASE_URL:-${SWISSDATA_BASE_URL:-}}"
+      ENHANCED_DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:${ENHANCED_LOCAL_PORT:-3042}:3041"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 45s
+    volumes:
+      - assistant_data:/app/data
+      - type: bind
+        source: ./.data/openai-trial
+        target: /app/.data/openai-trial
+    labels:
+      traefik.enable: "false"
+      ch.zelo.assistant.route: private
+volumes:
+  assistant_data:

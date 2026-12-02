@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.data/
+.env
+.env.*
+ops/.whatsapp-shop-session.env
+ops/.whatsapp-otp-paired-release/
+!.env*.example
+!.env.sample
+.DS_Store
+*.sqlite*
